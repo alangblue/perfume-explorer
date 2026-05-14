@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfume Explorer</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a class="nav-logo" href="#" id="logoLink">
+        <span class="logo-accent">✦</span> Perfume Explorer
+      </a>
+
+      <!-- Search bar -->
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-field"
+          placeholder="Buscar perfume, marca ou nota..."
+          autocomplete="off"
+        />
+        <!-- Dropdown de resultados da busca -->
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <!-- Theme toggle -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ===================== VIEW: HOME ===================== -->
+  <div id="homeView" class="view active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Descubra o seu aroma</p>
+        <h1 class="hero-title">O universo<br /><em>dos perfumes</em></h1>
+        <p class="hero-subtitle">Explore notas, famílias olfativas e descubra fragrâncias que combinam com você.</p>
+        <button class="btn-primary" id="exploreBtn">Explorar coleção</button>
+      </div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+    </section>
+
+    <!-- ══ DESCOBRIR — filtro guiado ══ -->
+    <section class="section discovery-section" id="discoverSection">
+      <div class="section-header">
+        <h2 class="section-title">✨ Descubra o seu perfume</h2>
+        <p class="section-sub">Selecione suas preferências e encontre a fragrância ideal para você</p>
+      </div>
+
+      <div class="discovery-panel">
+
+        <div class="discovery-group">
+          <p class="discovery-label">🌿 Família olfativa</p>
+          <div class="discovery-chips" data-group="family">
+            <button class="discover-chip" data-value="Cítrico">🍋 Cítrico</button>
+            <button class="discover-chip" data-value="Floral">🌸 Floral</button>
+            <button class="discover-chip" data-value="Amadeirado">🪵 Amadeirado</button>
+            <button class="discover-chip" data-value="Oriental">🔮 Oriental</button>
+            <button class="discover-chip" data-value="Aquático">🌊 Aquático</button>
+            <button class="discover-chip" data-value="Aromático">🌿 Aromático</button>
+            <button class="discover-chip" data-value="Gourmand">☕ Gourmand</button>
+            <button class="discover-chip" data-value="Especiado">🌶️ Especiado</button>
+          </div>
+        </div>
+
+        <div class="discovery-group">
+          <p class="discovery-label">💼 Ocasião</p>
+          <div class="discovery-chips" data-group="occasion">
+            <button class="discover-chip" data-value="Trabalho">💼 Trabalho</button>
+            <button class="discover-chip" data-value="Escritório">🏢 Escritório</button>
+            <button class="discover-chip" data-value="Dia a dia">☀️ Dia a dia</button>
+            <button class="discover-chip" data-value="Festa">🎉 Festa</button>
+            <button class="discover-chip" data-value="Casual">👟 Casual</button>
+            <button class="discover-chip" data-value="Romântico">❤️ Romântico</button>
+            <button class="discover-chip" data-value="Escola">📚 Escola</button>
+          </div>
+        </div>
+
+        <div class="discovery-group">
+          <p class="discovery-label">🕐 Período do dia</p>
+          <div class="discovery-chips" data-group="period">
+            <button class="discover-chip" data-value="Dia">🌤️ Dia</button>
+            <button class="discover-chip" data-value="Noite">🌙 Noite</button>
+          </div>
+        </div>
+
+        <div class="discovery-group">
+          <p class="discovery-label">🌡️ Clima / Estação</p>
+          <div class="discovery-chips" data-group="season">
+            <button class="discover-chip" data-value="Primavera">🌺 Primavera</button>
+            <button class="discover-chip" data-value="Verão">☀️ Verão</button>
+            <button class="discover-chip" data-value="Outono">🍂 Outono</button>
+            <button class="discover-chip" data-value="Inverno">❄️ Inverno</button>
+          </div>
+        </div>
+
+        <div class="discovery-actions">
+          <button class="btn-primary" id="discoverBtn">✨ Descobrir perfumes</button>
+          <button class="btn-ghost" id="clearDiscoveryBtn">Limpar filtros</button>
+        </div>
+      </div>
+
+      <!-- Resultados do filtro guiado -->
+      <div id="discoveryResults" class="discovery-results">
+        <div class="discovery-results-header">
+          <h3 class="discovery-results-title">Perfumes para você</h3>
+          <span id="discoveryCount" class="discovery-count"></span>
+        </div>
+        <div class="cards-grid" id="discoveryGrid"></div>
+        <p id="discoveryEmpty" class="discovery-empty">
+          😔 Nenhum perfume encontrado para essa combinação.<br />
+          <span>Tente selecionar menos filtros ou outras preferências.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- DESTAQUES / POPULARES -->
+    <section class="section" id="featuredSection">
+      <div class="section-header">
+        <h2 class="section-title">Populares</h2>
+        <p class="section-sub">Os perfumes mais buscados do momento</p>
+      </div>
+      <div class="cards-grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- TENDÊNCIAS -->
+    <section class="section section-alt">
+      <div class="section-header">
+        <h2 class="section-title">Tendências</h2>
+        <p class="section-sub">O que está em alta nas fragrâncias</p>
+      </div>
+      <!-- TODO: Integração com backend — substituir mock data por fetch('/api/trends') -->
+      <div class="trends-grid" id="trendsGrid"></div>
+    </section>
+
+    <!-- FORMULÁRIO DE ADICIONAR PERFUME -->
+    <section class="section">
+
+  <div class="section-header">
+    <h2 class="section-title">Adicionar perfume</h2>
+    <p class="section-sub">
+      Cadastro simples conectado ao backend Flask
+    </p>
+  </div>
+
+  <div class="form-container">
+
+    <input
+      type="text"
+      id="perfumeName"
+      placeholder="Nome do perfume"
+      class="form-input"
+    />
+
+    <input
+      type="text"
+      id="perfumeBrand"
+      placeholder="Marca"
+      class="form-input"
+    />
+
+    <textarea
+      id="perfumeDescription"
+      placeholder="Descrição"
+      class="form-input form-textarea"
+    ></textarea>
+
+    <input
+      type="text"
+      id="perfumeTags"
+      placeholder="Tags separadas por vírgula"
+      class="form-input"
+    />
+
+    <input
+      type="text"
+      id="perfumeTopNotes"
+      placeholder="Notas de topo separadas por vírgula"
+      class="form-input"
+    />
+
+    <input
+      type="text"
+      id="perfumeHeartNotes"
+      placeholder="Notas de coração separadas por vírgula"
+      class="form-input"
+    />
+
+    <input
+      type="text"
+      id="perfumeBaseNotes"
+      placeholder="Notas de base separadas por vírgula"
+      class="form-input"
+    />
+
+    <input 
+    type="text" 
+    id="perfumeFamily" 
+    class="form-input" 
+    placeholder="Família olfativa" 
+    />
+
+    <input 
+    type="text" 
+    id="perfumeAccords" 
+    class="form-input" 
+    placeholder="Acordes (separados por vírgula)" 
+    />
+
+    <input 
+    type="text"
+    id="perfumeOccasion" 
+    class="form-input" 
+    placeholder="Ocasiões (ex: trabalho, festa)" 
+    />
+
+    <input 
+    type="text" 
+    id="perfumeSeason" 
+    class="form-input" 
+    placeholder="Clima/estação" 
+    />
+
+    <input 
+    type="text" 
+    id="perfumePeriod" 
+    class="form-input" 
+    placeholder="Dia ou noite" 
+    />
+
+    <!-- URL da imagem do perfume (ex: link do Fragrantica ou Google) -->
+    <div class="form-image-row">
+      <input
+        type="url"
+        id="perfumeImageUrl"
+        class="form-input"
+        placeholder="🖼️ URL da imagem (opcional — cole o link da foto do perfume)"
+      />
+      <div class="image-preview-wrap">
+        <img id="imagePreview" class="image-preview" src="" alt="" style="display:none" />
+        <span id="imagePreviewFallback" class="image-preview-fallback">Pré-visualização</span>
+      </div>
+    </div>
+
+    <button id="createPerfumeBtn" class="btn-primary">
+      Adicionar perfume
+    </button>
+    
+    <p id="formMessage" class="form-message"></p>
+  </div>
+
+</section>
+
+    <!-- TODOS OS PERFUMES (busca visual) -->
+    <section class="section" id="allSection">
+      <div class="section-header">
+        <h2 class="section-title">Coleção completa</h2>
+        <!-- Filtros visuais — lógica a implementar -->
+        <div class="filters" id="filtersBar">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="masculino">Masculino</button>
+          <button class="filter-btn" data-filter="feminino">Feminino</button>
+          <button class="filter-btn" data-filter="unissex">Unissex</button>
+          <button class="filter-btn" data-filter="oriental">Oriental</button>
+          <button class="filter-btn" data-filter="floral">Floral</button>
+          <button class="filter-btn" data-filter="amadeirado">Amadeirado</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="allGrid"></div>
+    </section>
+
+  </div><!-- /homeView -->
+
+  <!-- ===================== VIEW: DETALHES ===================== -->
+  <div id="detailView" class="view">
+
+    <div class="detail-container">
+
+      <!-- Breadcrumb / voltar -->
+      <button class="back-btn" id="backBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Voltar
+      </button>
+
+      <!-- Header do perfume -->
+      <div class="detail-header">
+        <div class="detail-info">
+          <span class="detail-brand" id="detailBrand"></span>
+          <h1 class="detail-name" id="detailName"></h1>
+          <div class="detail-tags" id="detailTags"></div>
+          <p class="detail-description" id="detailDescription"></p>
+        </div>
+        <div class="detail-badge" id="detailBadge">
+          <span id="detailInitial"></span>
+        </div>
+      </div>
+
+      <!-- Notas olfativas -->
+      <div class="notes-section">
+        <h3 class="notes-title">Notas olfativas</h3>
+        <div class="notes-pyramid">
+          <div class="notes-tier">
+            <div class="tier-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+                <path d="M12 2L2 19h20z"/>
+              </svg>
+              Topo
+            </div>
+            <div class="tier-notes" id="notesTop"></div>
+          </div>
+          <div class="notes-tier">
+            <div class="tier-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+              </svg>
+              Coração
+            </div>
+            <div class="tier-notes" id="notesHeart"></div>
+          </div>
+          <div class="notes-tier">
+            <div class="tier-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14">
+                <circle cx="12" cy="12" r="10"/>
+              </svg>
+              Base
+            </div>
+            <div class="tier-notes" id="notesBase"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perfil olfativo -->
+      <div class="profile-section">
+        <h3 class="notes-title">Perfil olfativo</h3>
+
+        <div class="profile-grid">
+          <div><strong>Família:</strong> <span id="detailFamily"></span></div>
+          <div><strong>Acordes:</strong> <span id="detailAccords"></span></div>
+          <div><strong>Ocasiões:</strong> <span id="detailOccasion"></span></div>
+          <div><strong>Clima:</strong> <span id="detailSeason"></span></div>
+          <div><strong>Período:</strong> <span id="detailPeriod"></span></div>
+        </div>
+      </div>
+
+      <!-- Perfumes similares -->
+      <div class="similars-section">
+        <h3 class="notes-title">Perfumes similares</h3>
+        <!-- TODO: Implementar sistema de recomendação real (ex: algoritmo de similaridade por notas ou ML no backend) -->
+        <div class="cards-grid" id="similarsGrid"></div>
+      </div>
+
+    </div>
+  </div><!-- /detailView -->
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo"><span class="logo-accent">✦</span> Perfume Explorer</span>
+      <p class="footer-copy">Site informativo · Não somos e-commerce</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
